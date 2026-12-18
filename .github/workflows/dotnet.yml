@@ -1,0 +1,45 @@
+name: .NET MAUI Android CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore tests/TodoList.Tests/TodoList.Tests.csproj
+
+      - name: Run unit tests
+        run: dotnet test tests/TodoList.Tests/TodoList.Tests.csproj --configuration Release --no-restore
+
+  android-build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install MAUI Android workload
+        run: dotnet workload install maui-android
+
+      - name: Restore
+        run: dotnet restore src/TodoList.Maui/TodoList.Maui.csproj
+
+      - name: Build Android
+        run: dotnet build src/TodoList.Maui/TodoList.Maui.csproj -c Release --no-restore

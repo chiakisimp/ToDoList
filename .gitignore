@@ -1,0 +1,11 @@
+.vs/
+bin/
+obj/
+.vscode/
+.idea/
+*.user
+*.suo
+*.db
+*.db3
+TestResults/
+artifacts/

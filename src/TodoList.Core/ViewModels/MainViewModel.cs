@@ -68,12 +68,18 @@ public partial class MainViewModel(ITaskService taskService) : ObservableObject
     private async Task ToggleTaskAsync(TaskItem? task)
     {
         if (task is null) return;
+
         try
         {
-            await taskService.SetTaskCompletedAsync(task.Id, task.IsCompleted);
-            SortTasks();
+            await taskService.SetTaskCompletedAsync(
+                task.Id,
+                task.IsCompleted
+            );
         }
-        catch (Exception ex) { StatusMessage = ex.Message; }
+        catch (Exception ex)
+        {
+            StatusMessage = ex.Message;
+        }
     }
 
     [RelayCommand]
@@ -116,12 +122,5 @@ public partial class MainViewModel(ITaskService taskService) : ObservableObject
                 task.SubTasks.Remove(subTask);
                 break;
             }
-    }
-
-    private void SortTasks()
-    {
-        var ordered = Tasks.OrderBy(t => t.IsCompleted).ThenByDescending(t => t.CreatedAt).ToList();
-        Tasks.Clear();
-        foreach (var task in ordered) Tasks.Add(task);
     }
 }

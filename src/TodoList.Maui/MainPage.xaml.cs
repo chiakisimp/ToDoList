@@ -42,10 +42,4 @@ public partial class MainPage : ContentPage
         if (sender is Button button && button.CommandParameter is TaskItem task)
             await ViewModel.AddSubTaskCommand.ExecuteAsync(task);
     }
-
-    private async void OnDeleteSubTaskClicked(object? sender, EventArgs e)
-    {
-        if (sender is Button button && button.CommandParameter is SubTask subTask)
-            await ViewModel.DeleteSubTaskCommand.ExecuteAsync(subTask);
-    }
 }

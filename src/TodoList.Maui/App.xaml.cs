@@ -6,7 +6,7 @@ namespace TodoList.MauiClient;
 
 public partial class App : Application
 {
-    public App(IDbContextFactory<AppDbContext> dbFactory, MainViewModel mainViewModel)
+    public App(IDbContextFactory<AppDbContext> dbFactory, MainPage mainPage)
     {
         InitializeComponent();
 
@@ -14,6 +14,6 @@ public partial class App : Application
         using var db = dbFactory.CreateDbContext();
         db.Database.EnsureCreated();
 
-        MainPage = new MainPage(mainViewModel);
+        MainPage = mainPage;
     }
 }
